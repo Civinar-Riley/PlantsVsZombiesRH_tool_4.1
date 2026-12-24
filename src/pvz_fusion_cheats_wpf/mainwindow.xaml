@@ -1,0 +1,290 @@
+<Window x:Class="pvz_fusion_cheats_wpf.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="PVZ Fusion 修改器 v10" Height="660" Width="680" WindowStyle="None" AllowsTransparency="True" Background="#00FFFFFF" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" xmlns:pvz_fusion_cheats_wpf="clr-namespace:pvz_fusion_cheats_wpf;assembly=pvz_fusion_cheats_wpf">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="ToggleSwitchStyle" TargetType="{x:Type ToggleButton}">
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type ToggleButton}">
+              <Grid>
+                <Border Name="BackgroundBorder" Width="44" Height="22" CornerRadius="11" Background="#33FFFFFF" BorderThickness="0" Cursor="Hand" SnapsToDevicePixels="True" VerticalAlignment="Center">
+                  <Ellipse Name="Thumb" Width="18" Height="18" Fill="#FFFFFFFF" HorizontalAlignment="Left" Margin="2,0,2,0" VerticalAlignment="Center">
+                    <UIElement.RenderTransform>
+                      <TranslateTransform X="0" />
+                    </UIElement.RenderTransform>
+                  </Ellipse>
+                </Border>
+              </Grid>
+              <ControlTemplate.Triggers>
+                <Trigger Property="ToggleButton.IsChecked" Value="True">
+                  <Setter TargetName="BackgroundBorder" Property="Border.Background" Value="#FF10B981" />
+                  <TriggerBase.EnterActions>
+                    <BeginStoryboard>
+                      <Storyboard>
+                        <DoubleAnimation Storyboard.TargetName="Thumb" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="22" Duration="0:0:0.15" />
+                      </Storyboard>
+                    </BeginStoryboard>
+                  </TriggerBase.EnterActions>
+                  <TriggerBase.ExitActions>
+                    <BeginStoryboard>
+                      <Storyboard>
+                        <DoubleAnimation Storyboard.TargetName="Thumb" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="0" Duration="0:0:0.15" />
+                      </Storyboard>
+                    </BeginStoryboard>
+                  </TriggerBase.ExitActions>
+                </Trigger>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="BackgroundBorder" Property="UIElement.Opacity" Value="0.9" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter TargetName="BackgroundBorder" Property="Border.Background" Value="#11FFFFFF" />
+                  <Setter TargetName="Thumb" Property="Shape.Fill" Value="#44FFFFFF" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="ModernButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="#FF3B82F6" />
+        <Setter Property="Foreground" Value="#FFFFFFFF" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Background="{TemplateBinding Control.Background}" CornerRadius="6" SnapsToDevicePixels="True">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16,8,16,8" />
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+          <Trigger Property="UIElement.IsMouseOver" Value="True">
+            <Setter Property="Background" Value="#FF2563EB" />
+          </Trigger>
+          <Trigger Property="IsPressed" Value="True">
+            <Setter Property="Background" Value="#FF1D4ED8" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="DangerButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource ModernButtonStyle}">
+        <Setter Property="Background" Value="#FFEF4444" />
+        <Style.Triggers>
+          <Trigger Property="UIElement.IsMouseOver" Value="True">
+            <Setter Property="Background" Value="#FFDC2626" />
+          </Trigger>
+          <Trigger Property="IsPressed" Value="True">
+            <Setter Property="Background" Value="#FFB91C1C" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="WindowControlButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="Foreground" Value="#FFA0AEC0" />
+        <Setter Property="Width" Value="32" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Background="{TemplateBinding Control.Background}" CornerRadius="4">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+          <Trigger Property="UIElement.IsMouseOver" Value="True">
+            <Setter Property="Background" Value="#1AFFFFFF" />
+            <Setter Property="Foreground" Value="#FFFFFFFF" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="CardStyle" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="#1A202C" />
+        <Setter Property="BorderBrush" Value="#2D3748" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Border.CornerRadius" Value="10" />
+        <Setter Property="Margin" Value="6" />
+        <Setter Property="Border.Padding" Value="16,12,16,12" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Border CornerRadius="16" BorderBrush="#3F4E65" BorderThickness="1.5">
+    <Border.Background>
+      <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#1E1E2D" Offset="0.0" />
+        <GradientStop Color="#151521" Offset="1.0" />
+      </LinearGradientBrush>
+    </Border.Background>
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="50" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="60" />
+      </Grid.RowDefinitions>
+      <Grid Grid.Row="0" Background="#11FFFFFF" MouseLeftButtonDown="Header_MouseLeftButtonDown">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+          <TextBlock Name="Text_Title" Text="PVZ Fusion 4.0.5 修改器" Foreground="#FFFFFFFF" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" />
+          <TextBlock Name="Text_SubTitle" Text="v10 GUI" Foreground="#FF3B82F6" FontSize="12" Margin="6,0,0,0" VerticalAlignment="Bottom" FontWeight="Medium" />
+          <Border Name="StatusDot" Width="8" Height="8" CornerRadius="4" Background="#FFEF4444" Margin="20,0,0,0" VerticalAlignment="Center" />
+          <TextBlock Name="StatusLabel" Text="等待游戏启动..." Foreground="#FFA0AEC0" FontSize="12" Margin="6,0,0,0" VerticalAlignment="Center" FontWeight="Medium" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,8,0" VerticalAlignment="Center">
+          <Button Name="Btn_Language" Content="EN" Style="{StaticResource WindowControlButtonStyle}" FontSize="12" Margin="0,0,8,0" Click="Language_Click" />
+          <Button Content="—" Style="{StaticResource WindowControlButtonStyle}" Click="Min_Click" />
+          <Button Content="✕" Style="{StaticResource WindowControlButtonStyle}" FontSize="14" Click="Close_Click" />
+        </StackPanel>
+      </Grid>
+      <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="10,10,10,0">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <UniformGrid Grid.Row="0" Columns="2">
+            <Border Style="{StaticResource CardStyle}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
+                  <TextBlock Name="Text_CooldownTitle" Text="极速冷却 ×100" Foreground="#FFFFFFFF" FontSize="14" FontWeight="Bold" />
+                  <TextBlock Name="Text_CooldownDesc" Text="卡牌和手套瞬间冷却完毕" Foreground="#FFA0AEC0" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0" />
+                </StackPanel>
+                <ToggleButton Name="Toggle_Cooldown" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}" IsEnabled="False" Checked="Feature_Checked" Unchecked="Feature_Unchecked" />
+              </Grid>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
+                  <TextBlock Name="Text_SunTitle" Text="阳光越花越多" Foreground="#FFFFFFFF" FontSize="14" FontWeight="Bold" />
+                  <TextBlock Name="Text_SunDesc" Text="捡阳光或消耗阳光皆100倍增加" Foreground="#FFA0AEC0" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0" />
+                </StackPanel>
+                <ToggleButton Name="Toggle_Sun" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}" IsEnabled="False" Checked="Feature_Checked" Unchecked="Feature_Unchecked" />
+              </Grid>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
+                  <TextBlock Name="Text_PlacementTitle" Text="任意种植与重叠融合" Foreground="#FFFFFFFF" FontSize="14" FontWeight="Bold" />
+                  <TextBlock Name="Text_PlacementDesc" Text="打破地形限制重叠种植且可正常融合" Foreground="#FFA0AEC0" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0" />
+                </StackPanel>
+                <ToggleButton Name="Toggle_Placement" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}" IsEnabled="False" Checked="Feature_Checked" Unchecked="Feature_Unchecked" />
+              </Grid>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
+                  <TextBlock Name="Text_ColumnTitle" Text="一次放一竖列" Foreground="#FFFFFFFF" FontSize="14" FontWeight="Bold" />
+                  <TextBlock Name="Text_ColumnDesc" Text="选中卡片后点任意一格，该列空位全部种上同种植物，只扣一次阳光" Foreground="#FFA0AEC0" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0" />
+                </StackPanel>
+                <ToggleButton Name="Toggle_Column" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}" IsEnabled="False" Checked="Feature_Checked" Unchecked="Feature_Unchecked" />
+              </Grid>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
+                  <TextBlock Name="Text_InvincibleTitle" Text="植物无敌" Foreground="#FFFFFFFF" FontSize="14" FontWeight="Bold" />
+                  <TextBlock Name="Text_InvincibleDesc" Text="免疫啃食与秒杀，不影响爆炸自毁" Foreground="#FFA0AEC0" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0" />
+                </StackPanel>
+                <ToggleButton Name="Toggle_Invincible" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}" IsEnabled="False" Checked="Feature_Checked" Unchecked="Feature_Unchecked" />
+              </Grid>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
+                  <TextBlock Name="Text_OneHitKillTitle" Text="僵尸一击必杀" Foreground="#FFFFFFFF" FontSize="14" FontWeight="Bold" />
+                  <TextBlock Name="Text_OneHitKillDesc" Text="僵尸受到任意微小伤害均会被秒杀" Foreground="#FFA0AEC0" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0" />
+                </StackPanel>
+                <ToggleButton Name="Toggle_OneHitKill" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}" IsEnabled="False" Checked="Feature_Checked" Unchecked="Feature_Unchecked" />
+              </Grid>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
+                  <TextBlock Name="Text_AccelerateTitle" Text="特定植物状态加速" Foreground="#FFFFFFFF" FontSize="14" FontWeight="Bold" />
+                  <TextBlock Name="Text_AccelerateDesc" Text="大嘴花咀嚼与土豆地雷准备等加速20倍" Foreground="#FFA0AEC0" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0" />
+                </StackPanel>
+                <ToggleButton Name="Toggle_Accelerate" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}" IsEnabled="False" Checked="Feature_Checked" Unchecked="Feature_Unchecked" />
+              </Grid>
+            </Border>
+          </UniformGrid>
+          <Border Grid.Row="1" Style="{StaticResource CardStyle}" Margin="6,12,6,12">
+            <Grid>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Margin="0,0,10,0">
+                  <TextBlock Name="Text_SpeedTitle" Text="自由调节游戏整体速率" Foreground="#FFFFFFFF" FontSize="14" FontWeight="Bold" />
+                  <TextBlock Name="Text_SpeedDesc" Text="自由加速/减速游戏全局运行速率 (支持0.1x至10.0x)" Foreground="#FFA0AEC0" FontSize="11" Margin="0,4,0,0" />
+                </StackPanel>
+                <ToggleButton Name="Toggle_Speed" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}" IsEnabled="False" Checked="SpeedFeature_Checked" Unchecked="SpeedFeature_Unchecked" />
+              </Grid>
+              <Grid Grid.Row="1" Margin="0,12,0,0">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Slider Name="Slider_Speed" Grid.Column="0" Minimum="0.1" Maximum="10.0" Value="1.0" TickFrequency="0.1" IsSnapToTickEnabled="True" VerticalAlignment="Center" Margin="0,0,16,0" IsEnabled="False" ValueChanged="Slider_Speed_ValueChanged" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Width="80">
+                  <TextBlock Name="Text_SpeedValue" Text="1.0" Foreground="#FF10B981" FontSize="15" FontWeight="Bold" Width="40" TextAlignment="Right" />
+                  <TextBlock Name="Text_SpeedUnit" Text="x" Foreground="#FFA0AEC0" FontSize="14" FontWeight="Bold" Margin="2,0,0,0" />
+                </StackPanel>
+              </Grid>
+            </Grid>
+          </Border>
+        </Grid>
+      </ScrollViewer>
+      <Grid Grid.Row="2" Background="#0AFFFFFF">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Button Name="Btn_AdminRelaunch" Grid.Column="0" Content="管理员身份运行" Style="{StaticResource DangerButtonStyle}" Margin="16,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" Click="Btn_AdminRelaunch_Click" />
+        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,16,0">
+          <Button Name="Btn_EnableAll" Content="一键开启所有" Style="{StaticResource ModernButtonStyle}" Margin="0,0,12,0" Click="Btn_EnableAll_Click" />
+          <Button Name="Btn_RestoreAll" Content="全部还原" Style="{StaticResource DangerButtonStyle}" Click="Btn_RestoreAll_Click" />
+        </StackPanel>
+      </Grid>
+    </Grid>
+  </Border>
+</Window>

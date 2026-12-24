@@ -1,17 +1,17 @@
 #requires -Version 7.0
 param(
-    [string]$Version = '1.0.0'
+    [string]$Version = '2.0.0'
 )
 
 $ErrorActionPreference = 'Stop'
 if ($Version -notmatch '^\d+\.\d+\.\d+$') {
-    throw '版本格式应为数字形式，例如 1.0.0。'
+    throw '版本格式应为数字形式，例如 2.0.0。'
 }
 
 $repoDir = Split-Path $PSScriptRoot -Parent
 $artifactsDir = Join-Path $repoDir 'artifacts'
 $publishDir = Join-Path $artifactsDir "publish-$Version"
-$packageName = "pvz-fusion-trainer-4.1-win-x64-v$Version"
+$packageName = "pvz-fusion-trainer-4.2-win-x64-v$Version"
 $packageDir = Join-Path $artifactsDir $packageName
 $archivePath = Join-Path $artifactsDir "$packageName.zip"
 

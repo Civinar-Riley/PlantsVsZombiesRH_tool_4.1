@@ -21,8 +21,8 @@ public class SunFeature : CheatFeature
 	public override bool Enable(NativeMemory pm, nint baseAddress)
 	{
 		if (Enabled) return true;
-		_getSunAddr = baseAddress + 0x478D33;
-		_useSunAddr = baseAddress + 0x486E81;
+		_getSunAddr = baseAddress + 0x482D50;
+		_useSunAddr = baseAddress + 0x490E41;
 		try
 		{
 			if (!pm.ReadBytes(_getSunAddr, GetSunBytes.Length).SequenceEqual(GetSunBytes) ||

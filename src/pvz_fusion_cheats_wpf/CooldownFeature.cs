@@ -25,8 +25,8 @@ public class CooldownFeature : CheatFeature
 			return true;
 		}
 		long num = ((IntPtr)baseAddress).ToInt64();
-		_cardCdAddr = (nint)(num + 0x43D210);
-		_toolCdAddr = (nint)(num + 0x7D41A0);
+		_cardCdAddr = (nint)(num + 0x448F50);
+		_toolCdAddr = (nint)(num + 0x831F00);
 		byte[] array = new byte[6] { 72, 137, 92, 36, 8, 87 };
 		byte[] array2 = new byte[6] { 64, 83, 72, 131, 236, 64 };
 		try

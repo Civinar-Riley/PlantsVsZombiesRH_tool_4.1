@@ -15,10 +15,13 @@
   </PropertyGroup>
   <PropertyGroup>
     <RootNamespace />
+    <EnableDefaultPageItems>false</EnableDefaultPageItems>
   </PropertyGroup>
   <ItemGroup>
-    <None Remove="mainwindow.baml" />
-    <Resource Include="mainwindow.baml" LogicalName="mainwindow.baml" />
+    <Page Include="pvz_fusion_cheats_wpf\mainwindow.xaml">
+      <Link>pvz_fusion_cheats_wpf\mainwindow.xaml</Link>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
   </ItemGroup>
-  <ItemGroup />
 </Project>

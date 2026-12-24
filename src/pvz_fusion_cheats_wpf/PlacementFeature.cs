@@ -21,9 +21,9 @@ public class PlacementFeature : CheatFeature
 		{
 			return true;
 		}
-		_chkboxAddr = (nint)((long)baseAddress + 0x44EFB0L);
-		_skipAddr = (nint)((long)baseAddress + 0x455EB9L);
-		_failAddr = (nint)((long)baseAddress + 0x455F2DL);
+		_chkboxAddr = (nint)((long)baseAddress + 0x455520L);
+		_skipAddr = (nint)((long)baseAddress + 0x45C4E9L);
+		_failAddr = (nint)((long)baseAddress + 0x45C55DL);
 		try
 		{
 			byte[] array = pm.ReadBytes(_chkboxAddr, 5);
@@ -31,7 +31,7 @@ public class PlacementFeature : CheatFeature
 			byte[] array3 = pm.ReadBytes(_failAddr, 6);
 			byte[] array4 = new byte[5] { 72, 137, 92, 36, 8 };
 			byte[] array5 = new byte[6] { 15, 133, 19, 1, 0, 0 };
-			byte[] array6 = new byte[6] { 15, 132, 241, 254, 255, 255 };
+			byte[] array6 = new byte[6] { 15, 132, 239, 254, 255, 255 };
 			for (int i = 0; i < 5; i++)
 			{
 				if (array[i] != array4[i])
@@ -56,7 +56,7 @@ public class PlacementFeature : CheatFeature
 		byte[] array9 = new byte[6] { 15, 132, 159, 0, 0, 0 };
 		byte[] originalBytes = new byte[5] { 72, 137, 92, 36, 8 };
 		byte[] originalBytes2 = new byte[6] { 15, 133, 19, 1, 0, 0 };
-		byte[] originalBytes3 = new byte[6] { 15, 132, 241, 254, 255, 255 };
+		byte[] originalBytes3 = new byte[6] { 15, 132, 239, 254, 255, 255 };
 		if (!CommitWrites(pm, (_chkboxAddr, array7), (_skipAddr, array8), (_failAddr, array9)))
 		{
 			return false;

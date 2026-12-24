@@ -14,7 +14,7 @@ using System.Windows.Threading;
 
 namespace pvz_fusion_cheats_wpf;
 
-public class MainWindow : Window, IComponentConnector
+public partial class MainWindow : Window
 {
 	private NativeMemory? pm;
 
@@ -34,6 +34,8 @@ public class MainWindow : Window, IComponentConnector
 
 	private PlacementFeature placementFeature = new PlacementFeature();
 
+	private ColumnPlantFeature columnPlantFeature = new ColumnPlantFeature();
+
 	private InvincibleFeature invincibleFeature = new InvincibleFeature();
 
 	private OneHitKillFeature oneHitKillFeature = new OneHitKillFeature();
@@ -41,72 +43,6 @@ public class MainWindow : Window, IComponentConnector
 	private AccelerateFeature accelerateFeature = new AccelerateFeature();
 
 	private SpeedFeature speedFeature = new SpeedFeature();
-
-	internal TextBlock Text_Title;
-
-	internal TextBlock Text_SubTitle;
-
-	internal Border StatusDot;
-
-	internal TextBlock StatusLabel;
-
-	internal Button Btn_Language;
-
-	internal TextBlock Text_CooldownTitle;
-
-	internal TextBlock Text_CooldownDesc;
-
-	internal ToggleButton Toggle_Cooldown;
-
-	internal TextBlock Text_SunTitle;
-
-	internal TextBlock Text_SunDesc;
-
-	internal ToggleButton Toggle_Sun;
-
-	internal TextBlock Text_PlacementTitle;
-
-	internal TextBlock Text_PlacementDesc;
-
-	internal ToggleButton Toggle_Placement;
-
-	internal TextBlock Text_InvincibleTitle;
-
-	internal TextBlock Text_InvincibleDesc;
-
-	internal ToggleButton Toggle_Invincible;
-
-	internal TextBlock Text_OneHitKillTitle;
-
-	internal TextBlock Text_OneHitKillDesc;
-
-	internal ToggleButton Toggle_OneHitKill;
-
-	internal TextBlock Text_AccelerateTitle;
-
-	internal TextBlock Text_AccelerateDesc;
-
-	internal ToggleButton Toggle_Accelerate;
-
-	internal TextBlock Text_SpeedTitle;
-
-	internal TextBlock Text_SpeedDesc;
-
-	internal ToggleButton Toggle_Speed;
-
-	internal Slider Slider_Speed;
-
-	internal TextBlock Text_SpeedValue;
-
-	internal TextBlock Text_SpeedUnit;
-
-	internal Button Btn_AdminRelaunch;
-
-	internal Button Btn_EnableAll;
-
-	internal Button Btn_RestoreAll;
-
-	private bool _contentLoaded;
 
 	public static bool IsEnglish { get; set; }
 
@@ -132,9 +68,9 @@ public class MainWindow : Window, IComponentConnector
 
 	public void UpdateLanguageUI()
 	{
-		base.Title = T("PVZ Fusion 修改器 v10 · 4.1", "PVZ Fusion Trainer v10 · 4.1");
-		Text_Title.Text = T("PVZ Fusion 4.1 修改器", "PVZ Fusion 4.1 Trainer");
-		Text_SubTitle.Text = "v10 · 4.1";
+		base.Title = T("PVZ Fusion 修改器 v11 · 4.2", "PVZ Fusion Trainer v11 · 4.2");
+		Text_Title.Text = T("PVZ Fusion 4.2 修改器", "PVZ Fusion 4.2 Trainer");
+		Text_SubTitle.Text = "v11 · 4.2";
 		Btn_Language.Content = (IsEnglish ? "中" : "EN");
 		if (attached && pm != null && pm.GameProcess != null)
 		{
@@ -146,7 +82,7 @@ public class MainWindow : Window, IComponentConnector
 			Process[] processesByName = Process.GetProcessesByName("PlantsVsZombiesRH");
 			if (processesByName.Length != 0 && unsupportedBuild)
 			{
-				StatusLabel.Text = T("版本不匹配，仅支持 4.1", "Unsupported build (4.1 required)");
+				StatusLabel.Text = T("版本不匹配，仅支持 4.2", "Unsupported build (4.2 required)");
 				StatusLabel.Foreground = new SolidColorBrush(Color.FromRgb(245, 158, 11));
 			}
 			else if (processesByName.Length != 0)
@@ -166,6 +102,8 @@ public class MainWindow : Window, IComponentConnector
 		Text_SunDesc.Text = sunFeature.Description;
 		Text_PlacementTitle.Text = placementFeature.Name;
 		Text_PlacementDesc.Text = placementFeature.Description;
+		Text_ColumnTitle.Text = columnPlantFeature.Name;
+		Text_ColumnDesc.Text = columnPlantFeature.Description;
 		Text_InvincibleTitle.Text = invincibleFeature.Name;
 		Text_InvincibleDesc.Text = invincibleFeature.Description;
 		Text_OneHitKillTitle.Text = oneHitKillFeature.Name;
@@ -219,6 +157,7 @@ public class MainWindow : Window, IComponentConnector
 			Toggle_Cooldown.IsEnabled = true;
 			Toggle_Sun.IsEnabled = true;
 			Toggle_Placement.IsEnabled = true;
+			Toggle_Column.IsEnabled = true;
 			Toggle_Invincible.IsEnabled = true;
 			Toggle_OneHitKill.IsEnabled = true;
 			Toggle_Accelerate.IsEnabled = true;
@@ -273,6 +212,8 @@ public class MainWindow : Window, IComponentConnector
 		Toggle_Sun.IsEnabled = false;
 		Toggle_Placement.IsChecked = false;
 		Toggle_Placement.IsEnabled = false;
+		Toggle_Column.IsChecked = false;
+		Toggle_Column.IsEnabled = false;
 		Toggle_Invincible.IsChecked = false;
 		Toggle_Invincible.IsEnabled = false;
 		Toggle_OneHitKill.IsChecked = false;
@@ -286,6 +227,7 @@ public class MainWindow : Window, IComponentConnector
 		cooldownFeature = new CooldownFeature();
 		sunFeature = new SunFeature();
 		placementFeature = new PlacementFeature();
+		columnPlantFeature = new ColumnPlantFeature();
 		invincibleFeature = new InvincibleFeature();
 		oneHitKillFeature = new OneHitKillFeature();
 		accelerateFeature = new AccelerateFeature();
@@ -395,6 +337,11 @@ public class MainWindow : Window, IComponentConnector
 				Toggle_Placement.IsChecked = true;
 				num++;
 			}
+			if (!columnPlantFeature.Enabled && columnPlantFeature.Enable(pm, baseAddress))
+			{
+				Toggle_Column.IsChecked = true;
+				num++;
+			}
 			if (!invincibleFeature.Enabled && invincibleFeature.Enable(pm, baseAddress))
 			{
 				Toggle_Invincible.IsChecked = true;
@@ -427,6 +374,8 @@ public class MainWindow : Window, IComponentConnector
 			Toggle_Sun.IsChecked = false;
 			placementFeature.Disable(pm, baseAddress);
 			Toggle_Placement.IsChecked = false;
+			columnPlantFeature.Disable(pm, baseAddress);
+			Toggle_Column.IsChecked = false;
 			invincibleFeature.Disable(pm, baseAddress);
 			Toggle_Invincible.IsChecked = false;
 			oneHitKillFeature.Disable(pm, baseAddress);
@@ -475,6 +424,10 @@ public class MainWindow : Window, IComponentConnector
 		{
 			return placementFeature;
 		}
+		if (toggle == Toggle_Column)
+		{
+			return columnPlantFeature;
+		}
 		if (toggle == Toggle_Invincible)
 		{
 			return invincibleFeature;
@@ -498,6 +451,7 @@ public class MainWindow : Window, IComponentConnector
 			cooldownFeature.Disable(pm, baseAddress);
 			sunFeature.Disable(pm, baseAddress);
 			placementFeature.Disable(pm, baseAddress);
+			columnPlantFeature.Disable(pm, baseAddress);
 			invincibleFeature.Disable(pm, baseAddress);
 			oneHitKillFeature.Disable(pm, baseAddress);
 			accelerateFeature.Disable(pm, baseAddress);
@@ -505,6 +459,7 @@ public class MainWindow : Window, IComponentConnector
 			cooldownFeature.Cleanup(pm);
 			sunFeature.Cleanup(pm);
 			placementFeature.Cleanup(pm);
+			columnPlantFeature.Cleanup(pm);
 			invincibleFeature.Cleanup(pm);
 			oneHitKillFeature.Cleanup(pm);
 			accelerateFeature.Cleanup(pm);
@@ -512,154 +467,5 @@ public class MainWindow : Window, IComponentConnector
 			pm.Dispose();
 		}
 		base.OnClosed(e);
-	}
-
-	[DebuggerNonUserCode]
-	[GeneratedCode("PresentationBuildTasks", "10.0.12.0")]
-	public void InitializeComponent()
-	{
-		if (!_contentLoaded)
-		{
-			_contentLoaded = true;
-			Uri resourceLocator = new Uri("/pvz_fusion_cheats_wpf;component/mainwindow.xaml", UriKind.Relative);
-			Application.LoadComponent(this, resourceLocator);
-		}
-	}
-
-	[DebuggerNonUserCode]
-	[GeneratedCode("PresentationBuildTasks", "10.0.12.0")]
-	[EditorBrowsable(EditorBrowsableState.Never)]
-	void IComponentConnector.Connect(int connectionId, object target)
-	{
-		switch (connectionId)
-		{
-		case 1:
-			((Grid)target).MouseLeftButtonDown += Header_MouseLeftButtonDown;
-			break;
-		case 2:
-			Text_Title = (TextBlock)target;
-			break;
-		case 3:
-			Text_SubTitle = (TextBlock)target;
-			break;
-		case 4:
-			StatusDot = (Border)target;
-			break;
-		case 5:
-			StatusLabel = (TextBlock)target;
-			break;
-		case 6:
-			Btn_Language = (Button)target;
-			Btn_Language.Click += Language_Click;
-			break;
-		case 7:
-			((Button)target).Click += Min_Click;
-			break;
-		case 8:
-			((Button)target).Click += Close_Click;
-			break;
-		case 9:
-			Text_CooldownTitle = (TextBlock)target;
-			break;
-		case 10:
-			Text_CooldownDesc = (TextBlock)target;
-			break;
-		case 11:
-			Toggle_Cooldown = (ToggleButton)target;
-			Toggle_Cooldown.Checked += Feature_Checked;
-			Toggle_Cooldown.Unchecked += Feature_Unchecked;
-			break;
-		case 12:
-			Text_SunTitle = (TextBlock)target;
-			break;
-		case 13:
-			Text_SunDesc = (TextBlock)target;
-			break;
-		case 14:
-			Toggle_Sun = (ToggleButton)target;
-			Toggle_Sun.Checked += Feature_Checked;
-			Toggle_Sun.Unchecked += Feature_Unchecked;
-			break;
-		case 15:
-			Text_PlacementTitle = (TextBlock)target;
-			break;
-		case 16:
-			Text_PlacementDesc = (TextBlock)target;
-			break;
-		case 17:
-			Toggle_Placement = (ToggleButton)target;
-			Toggle_Placement.Checked += Feature_Checked;
-			Toggle_Placement.Unchecked += Feature_Unchecked;
-			break;
-		case 18:
-			Text_InvincibleTitle = (TextBlock)target;
-			break;
-		case 19:
-			Text_InvincibleDesc = (TextBlock)target;
-			break;
-		case 20:
-			Toggle_Invincible = (ToggleButton)target;
-			Toggle_Invincible.Checked += Feature_Checked;
-			Toggle_Invincible.Unchecked += Feature_Unchecked;
-			break;
-		case 21:
-			Text_OneHitKillTitle = (TextBlock)target;
-			break;
-		case 22:
-			Text_OneHitKillDesc = (TextBlock)target;
-			break;
-		case 23:
-			Toggle_OneHitKill = (ToggleButton)target;
-			Toggle_OneHitKill.Checked += Feature_Checked;
-			Toggle_OneHitKill.Unchecked += Feature_Unchecked;
-			break;
-		case 24:
-			Text_AccelerateTitle = (TextBlock)target;
-			break;
-		case 25:
-			Text_AccelerateDesc = (TextBlock)target;
-			break;
-		case 26:
-			Toggle_Accelerate = (ToggleButton)target;
-			Toggle_Accelerate.Checked += Feature_Checked;
-			Toggle_Accelerate.Unchecked += Feature_Unchecked;
-			break;
-		case 27:
-			Text_SpeedTitle = (TextBlock)target;
-			break;
-		case 28:
-			Text_SpeedDesc = (TextBlock)target;
-			break;
-		case 29:
-			Toggle_Speed = (ToggleButton)target;
-			Toggle_Speed.Checked += SpeedFeature_Checked;
-			Toggle_Speed.Unchecked += SpeedFeature_Unchecked;
-			break;
-		case 30:
-			Slider_Speed = (Slider)target;
-			Slider_Speed.ValueChanged += Slider_Speed_ValueChanged;
-			break;
-		case 31:
-			Text_SpeedValue = (TextBlock)target;
-			break;
-		case 32:
-			Text_SpeedUnit = (TextBlock)target;
-			break;
-		case 33:
-			Btn_AdminRelaunch = (Button)target;
-			Btn_AdminRelaunch.Click += Btn_AdminRelaunch_Click;
-			break;
-		case 34:
-			Btn_EnableAll = (Button)target;
-			Btn_EnableAll.Click += Btn_EnableAll_Click;
-			break;
-		case 35:
-			Btn_RestoreAll = (Button)target;
-			Btn_RestoreAll.Click += Btn_RestoreAll_Click;
-			break;
-		default:
-			_contentLoaded = true;
-			break;
-		}
 	}
 }

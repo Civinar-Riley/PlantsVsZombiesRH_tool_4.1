@@ -11,7 +11,7 @@ public class App : Application
 	[GeneratedCode("PresentationBuildTasks", "10.0.12.0")]
 	public void InitializeComponent()
 	{
-		base.StartupUri = new Uri("MainWindow.xaml", UriKind.Relative);
+		base.StartupUri = new Uri("pvz_fusion_cheats_wpf/mainwindow.xaml", UriKind.Relative);
 	}
 
 	[STAThread]

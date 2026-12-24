@@ -23,22 +23,22 @@ public class OneHitKillFeature : CheatFeature
 		{
 			return true;
 		}
-		_targetAddr = (nint)((long)baseAddress + 0x712210L);
-		_applyAddr = (nint)((long)baseAddress + 0x702FB0L);
-		byte[] array = new byte[7] { 64, 85, 86, 65, 84, 65, 87 };
-		byte[] array2 = new byte[9] { 64, 83, 87, 65, 85, 65, 86, 65, 87 };
+		_targetAddr = (nint)((long)baseAddress + 0x747FD0L); // Zombie.TakeDamage（4.2）
+		_applyAddr = (nint)((long)baseAddress + 0x737DC0L);  // Zombie.ApplyDamageCore（4.2，ApplyDamage 为薄包装）
+		byte[] array = new byte[7] { 137, 84, 36, 16, 85, 86, 87 };
+		byte[] array2 = new byte[6] { 68, 137, 76, 36, 32, 83 };
 		try
 		{
-			byte[] array3 = pm.ReadBytes(_targetAddr, 7);
-			byte[] array4 = pm.ReadBytes(_applyAddr, 9);
-			for (int i = 0; i < 7; i++)
+			byte[] array3 = pm.ReadBytes(_targetAddr, array.Length);
+			byte[] array4 = pm.ReadBytes(_applyAddr, array2.Length);
+			for (int i = 0; i < array.Length; i++)
 			{
 				if (array3[i] != array[i])
 				{
 					return false;
 				}
 			}
-			for (int j = 0; j < 9; j++)
+			for (int j = 0; j < array2.Length; j++)
 			{
 				if (array4[j] != array2[j])
 				{
@@ -81,10 +81,10 @@ public class OneHitKillFeature : CheatFeature
 			{
 				return false;
 			}
-			byte[] array6 = new byte[20];
+			byte[] array6 = new byte[17];
 			Array.Copy(new byte[6] { 65, 184, 64, 66, 15, 0 }, 0, array6, 0, 6);
-			Array.Copy(array2, 0, array6, 6, 9);
-			Array.Copy(CheatFeature.MakeJmp((nint)((long)_applyCave + 15L), (nint)((long)_applyAddr + 9L)), 0, array6, 15, 5);
+			Array.Copy(array2, 0, array6, 6, 6);
+			Array.Copy(CheatFeature.MakeJmp((nint)((long)_applyCave + 12L), (nint)((long)_applyAddr + 6L)), 0, array6, 12, 5);
 			if (!pm.WriteBytes(_applyCave, array6))
 			{
 				return false;
@@ -96,12 +96,9 @@ public class OneHitKillFeature : CheatFeature
 		{
 			array7[k] = 144;
 		}
-		byte[] array8 = new byte[9];
+		byte[] array8 = new byte[6];
 		Array.Copy(CheatFeature.MakeJmp(_applyAddr, _applyCave), 0, array8, 0, 5);
-		for (int l = 5; l < 9; l++)
-		{
-			array8[l] = 144;
-		}
+		array8[5] = 144;
 		if (!CommitWrites(pm, (_targetAddr, array7), (_applyAddr, array8)))
 		{
 			return false;

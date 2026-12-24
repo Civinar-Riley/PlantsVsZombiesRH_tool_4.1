@@ -27,7 +27,7 @@ pwsh -NoProfile -File scripts/publish.ps1
 脚本发布 Windows x64、依赖运行库的单文件程序，将 EXE、原许可证、项目来源和使用说明打包到：
 
 ```text
-artifacts/pvz-fusion-trainer-4.1-win-x64-v1.0.0.zip
+artifacts/pvz-fusion-trainer-4.2-win-x64-v2.0.0.zip
 ```
 
 用户需要安装 .NET Desktop Runtime 10（Windows x64）。单文件不代表包含 .NET 运行库。
@@ -42,11 +42,9 @@ dotnet publish src/pvz_fusion_cheats_wpf.csproj -c Release -r win-x64 --self-con
 
 ## 代码和资源
 
-- `src/pvz_fusion_cheats_wpf/`：窗口、进程内存读写和七项功能。
-- `src/PvzFusionTrainer/GameBuild.cs`：支持的游戏版本和原有构建检查。
-- `src/mainwindow.baml`：从原修改器保留的编译后界面资源，由项目嵌入。
+- `src/pvz_fusion_cheats_wpf/`：窗口、进程内存读写和八项功能。
+- `src/PvzFusionTrainer/GameBuild.cs`：支持的游戏版本和构建检查。
+- `src/pvz_fusion_cheats_wpf/mainwindow.xaml`：WPF 界面源文件。
 - `src/Properties/AssemblyInfo.cs`：程序集信息。
 
-界面资源中的旧版本文字会由窗口初始化代码替换成 4.1。当前没有 XAML 源文件；保留 BAML 即可构建，修改界面需要另行处理资源。
-
-还原代码保留了一些可空引用警告，构建成功不代表所有关卡效果都已验证。实际测试范围见 [README.md](README.md)。
+界面标题和版本文字会在窗口初始化时按 4.2 更新。还原代码保留了一些可空引用警告，构建成功不代表所有关卡效果都已验证。实际测试范围见 [README.md](README.md)。

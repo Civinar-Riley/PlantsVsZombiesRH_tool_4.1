@@ -38,8 +38,8 @@ public class SpeedFeature : CheatFeature
 		{
 			return Disable(pm, baseAddress);
 		}
-		_boardUpdateAddr = (nint)((long)baseAddress + 0x486790L);
-		nint num = (nint)((long)baseAddress + 0x27E3A80L);
+		_boardUpdateAddr = (nint)((long)baseAddress + 0x490720L);
+		nint num = (nint)((long)baseAddress + 0x293D0C0L);
 		byte[] array = new byte[6] { 64, 83, 72, 131, 236, 64 };
 		try
 		{
@@ -131,7 +131,7 @@ public class SpeedFeature : CheatFeature
 
 	private static bool OneShotSetTimeScale(NativeMemory pm, nint baseAddress, double speed)
 	{
-		nint num = (nint)((long)baseAddress + 0x27E3A80L);
+		nint num = (nint)((long)baseAddress + 0x293D0C0L);
 		try
 		{
 			nint num2 = pm.Allocate(64u);

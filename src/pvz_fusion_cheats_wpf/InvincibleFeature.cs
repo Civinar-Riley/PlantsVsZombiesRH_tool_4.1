@@ -20,8 +20,8 @@ public class InvincibleFeature : CheatFeature
 	public override bool Enable(NativeMemory pm, nint baseAddress)
 	{
 		if (Enabled) return true;
-		_takedamageAddr = baseAddress + 0x4D3500;
-		_dieAddr = baseAddress + 0x4CC520;
+		_takedamageAddr = baseAddress + 0x4F5970;
+		_dieAddr = baseAddress + 0x4EF450;
 		try
 		{
 			if (!pm.ReadBytes(_takedamageAddr, DamageBytes.Length).SequenceEqual(DamageBytes) ||
