@@ -196,7 +196,7 @@
                 </Grid.ColumnDefinitions>
                 <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
                   <TextBlock Name="Text_ColumnTitle" Text="一次放一竖列" Foreground="#FFFFFFFF" FontSize="14" FontWeight="Bold" />
-                  <TextBlock Name="Text_ColumnDesc" Text="选中卡片后点任意一格，该列空位全部种上同种植物，只扣一次阳光" Foreground="#FFA0AEC0" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0" />
+                  <TextBlock Name="Text_ColumnDesc" Text="选中卡片后点任意一格，该列其余格子全部按卡片种植，已有植物时走融合，只扣一次阳光" Foreground="#FFA0AEC0" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0" />
                 </StackPanel>
                 <ToggleButton Name="Toggle_Column" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}" IsEnabled="False" Checked="Feature_Checked" Unchecked="Feature_Unchecked" />
               </Grid>

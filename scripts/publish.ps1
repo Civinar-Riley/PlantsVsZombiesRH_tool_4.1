@@ -1,11 +1,11 @@
 #requires -Version 7.0
 param(
-    [string]$Version = '2.0.0'
+    [string]$Version = '2.0.1'
 )
 
 $ErrorActionPreference = 'Stop'
 if ($Version -notmatch '^\d+\.\d+\.\d+$') {
-    throw '版本格式应为数字形式，例如 2.0.0。'
+    throw '版本格式应为数字形式，例如 2.0.1。'
 }
 
 $repoDir = Split-Path $PSScriptRoot -Parent

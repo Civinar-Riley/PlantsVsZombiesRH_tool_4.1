@@ -27,7 +27,7 @@ pwsh -NoProfile -File scripts/publish.ps1
 脚本发布 Windows x64、依赖运行库的单文件程序，将 EXE、原许可证、项目来源和使用说明打包到：
 
 ```text
-artifacts/pvz-fusion-trainer-4.2-win-x64-v2.0.0.zip
+artifacts/pvz-fusion-trainer-4.2-win-x64-v2.0.1.zip
 ```
 
 用户需要安装 .NET Desktop Runtime 10（Windows x64）。单文件不代表包含 .NET 运行库。
