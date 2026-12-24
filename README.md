@@ -41,7 +41,7 @@
 
 ## 验证与限制
 
-本版针对 Windows x64 的融合版 4.2 构建适配，不能保证其他同名 4.2 构建可用。构建检查使用的 `GameAssembly.dll` SHA256 为：
+本版针对 Windows x64 的融合版 4.2 构建适配，不能保证其他同名 4.2 构建可用。本修改器不适配“平行时空”模式。构建检查使用的 `GameAssembly.dll` SHA256 为：
 
 ```text
 E28041C9DE2A36F884BD28F7EA16CD8635F7E68DD7CFAB8968C3893408871C21
